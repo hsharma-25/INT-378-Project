@@ -1,0 +1,77 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: Infrastructure for ResumeIQ DevOps Project
+
+Resources:
+
+  # Security Group
+  ResumeIQSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: resumeiq-sg
+      GroupDescription: Security group for ResumeIQ DevOps project
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+        - IpProtocol: tcp
+          FromPort: 8080
+          ToPort: 8080
+          CidrIp: 0.0.0.0/0
+
+        - IpProtocol: tcp
+          FromPort: 30007
+          ToPort: 30007
+          CidrIp: 0.0.0.0/0
+
+        - IpProtocol: tcp
+          FromPort: 30244
+          ToPort: 30244
+          CidrIp: 0.0.0.0/0
+
+        - IpProtocol: tcp
+          FromPort: 8501
+          ToPort: 8501
+          CidrIp: 0.0.0.0/0
+
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+
+  # EC2 Instance
+  ResumeIQServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0d97d7f07b25dd693
+      InstanceType: m7i-flex.large
+
+      SecurityGroupIds:
+        - !GetAtt ResumeIQSecurityGroup.GroupId
+
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs:
+            VolumeSize: 50
+            VolumeType: gp3
+            DeleteOnTermination: true
+
+      Tags:
+        - Key: Name
+          Value: ResumeIQ-Server
+
+Outputs:
+
+  InstanceId:
+    Description: EC2 Instance ID
+    Value: !Ref ResumeIQServer
+
+  PublicIP:
+    Description: Public IP of the EC2 instance
+    Value: !GetAtt ResumeIQServer.PublicIp
+
+  SecurityGroupId:
+    Description: Security Group ID
+    Value: !GetAtt ResumeIQSecurityGroup.GroupId
