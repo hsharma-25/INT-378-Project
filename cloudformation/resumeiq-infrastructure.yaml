@@ -11,6 +11,9 @@ Resources:
     Properties:
       GroupName: resumeiq-sg
       GroupDescription: Security group for ResumeIQ DevOps project
+
+      VpcId: vpc-083611b1f41ef6b87
+
       SecurityGroupIngress:
         - IpProtocol: tcp
           FromPort: 22
@@ -47,6 +50,7 @@ Resources:
     Properties:
       ImageId: ami-0d97d7f07b25dd693
       InstanceType: m7i-flex.large
+      KeyName: resumeiq-key-pair
 
       SecurityGroupIds:
         - !GetAtt ResumeIQSecurityGroup.GroupId
@@ -60,7 +64,7 @@ Resources:
 
       Tags:
         - Key: Name
-          Value: ResumeIQ-Server
+          Value: resumeiq-server
 
 Outputs:
 
