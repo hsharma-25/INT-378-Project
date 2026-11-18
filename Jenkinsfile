@@ -24,7 +24,7 @@ pipeline {
         stage('Notify Lambda') {
             steps{
                 sh'''
-                curl -X POST https://547cpdohfcdsnnj4i65j2dygmm0xlgro.lambda-url.us-east-1.on.aws/ 
+                curl -X POST https://3jbvfuxivuhundigshd4kiqc6i0vygzq.lambda-url.us-east-1.on.aws/
                 '''
             }
         }
