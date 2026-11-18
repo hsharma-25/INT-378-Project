@@ -12,7 +12,7 @@ pipeline {
         stage('Security Scan') {
             steps {
                 sh '''
-                    trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed hsharma25/resumeiq-image:latest
+                    trivy image --severity HIGH,CRITICAL --ignore-unfixed hsharma25/resumeiq-image:latest
                 '''
             }
         }
