@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: resumeiq-container
-        image: hsharma25/resumeiq:latest
+        image: hsharma25/resumeiq-image:latest
 
         imagePullPolicy: Always
 
