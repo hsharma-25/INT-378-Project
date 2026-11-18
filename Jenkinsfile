@@ -9,6 +9,14 @@ pipeline {
             }
         }
 
+        stage('Security Scan') {
+            steps {
+                sh '''
+                    trivy image --severity HIGH,CRITICAL --exit-code 1 --ignore-unfixed hsharma25/resumeiq-image:latest
+                '''
+            }
+        }
+
         stage('Push Docker Image') {
             steps {
                 sh 'docker push hsharma25/resumeiq-image:latest'
