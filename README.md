@@ -9,6 +9,8 @@ The primary focus of this project is automating the software delivery
 lifecycle, from source code management and containerization to secure
 deployment, orchestration, and monitoring on AWS.
 
+Project Report: [Report](project_report/ResumeIQ_Cloud_Native_DevOps_Report.pdf)
+
 ## Architecture
 
 ![ResumeIQ Cloud-Native Architecture](images/architecture.png)
